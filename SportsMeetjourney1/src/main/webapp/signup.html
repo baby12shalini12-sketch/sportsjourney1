@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SportsMeet Registration</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf1f8;
+            text-align: center;
+            padding-top: 60px;
+        }
+        .box {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #174b80;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+        }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <h1>SportsMeet</h1>
+    <h2>Create Account</h2>
+
+    <p id="message" class="error"></p>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("error") === "1") {
+            document.getElementById("message").textContent =
+                "Username already exists or registration failed!";
+        }
+    </script>
+
+    <form action="SignupServlet" method="post">
+
+        <input type="text" name="username"
+               placeholder="Enter Username" required>
+
+        <input type="email" name="email"
+               placeholder="Enter Email" required>
+
+        <input type="password" name="password"
+               placeholder="Enter Password" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>Already registered? <a href="login.html">Login</a></p>
+
+</div>
+
+<footer>Register Number: YOUR_REGISTER_NUMBER</footer>
+
+</body>
+</html>

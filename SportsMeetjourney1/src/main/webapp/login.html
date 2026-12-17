@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SportsMeet Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf1f8;
+            text-align: center;
+            padding-top: 60px;
+        }
+        .box {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #174b80;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+        }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <h1>SportsMeet</h1>
+    <h2>User Login</h2>
+
+    <p id="message"></p>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const message = document.getElementById("message");
+
+        if (params.get("error") === "1") {
+            message.textContent = "Invalid username or password!";
+            message.className = "error";
+        }
+
+        if (params.get("registered") === "1") {
+            message.textContent = "Sign-up successful! Please login.";
+            message.className = "success";
+        }
+    </script>
+
+    <form action="LoginServlet" method="post">
+
+        <input type="text" name="username"
+               placeholder="Enter Username" required>
+
+        <input type="password" name="password"
+               placeholder="Enter Password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>New user? <a href="signup.html">Register here</a></p>
+
+</div>
+
+<footer>Register Number: YOUR_REGISTER_NUMBER</footer>
+
+</body>
+</html>
